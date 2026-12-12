@@ -1,6 +1,17 @@
 # Student Performance and Attendance Dashboard
 
-A practical, end-to-end **Data Analytics Portfolio Project** built with **Python (Pandas)**, **Oracle SQL & PL/SQL**, and **Power BI**. It cleans and merges raw student marks and attendance datasets, standardizes grading and ranking rules, automates grade calculation in Oracle PL/SQL, validates Python vs SQL consistency across all 25 students, and defines an interactive Power BI dashboard.
+A practical, end-to-end **Data Analytics Portfolio Project** built with **Python (Pandas)**, **Oracle SQL & PL/SQL**, **Power BI (DAX)**, and a zero-setup **Live Interactive Web Dashboard**. It cleans and merges raw student marks and attendance datasets, standardizes grading and ranking rules, automates grade calculation in Oracle PL/SQL, validates Python vs SQL consistency across all 25 students, and provides an interactive dashboard ready for browser deployment.
+
+> **Live Demo:** `[Add your GitHub Pages / Netlify URL here after deploying]`
+
+---
+
+## Tech Stack
+
+- **Data Cleaning & Analysis:** Python 3, Pandas, NumPy, Jupyter Notebook
+- **Database & Logic:** Oracle SQL (DDL, DML, Views, Window Functions), PL/SQL Stored Procedures
+- **BI & Visualization:** Power BI Desktop (DAX Measures & Star Schema), HTML5 / CSS3 / Vanilla JavaScript (SVG Charts)
+- **Documentation & Modeling:** Mermaid ER Diagram, Markdown Reports
 
 ---
 
@@ -18,6 +29,10 @@ Analyze student examination marks and term attendance to:
 
 ```text
 Student-Performance-Attendance-Dashboard/
+├── index.html                              # Live interactive web dashboard entry point (Go Live)
+├── dashboard/
+│   ├── styles.css                          # Responsive dashboard & modal styling
+│   └── app.js                              # CSV data loader, filters, SVG charts & drill-down logic
 ├── data/
 │   ├── raw_marks.csv                       # Raw subject marks (126 rows incl. dirty data)
 │   ├── raw_attendance.csv                  # Raw attendance records (26 rows incl. dirty data)
@@ -93,14 +108,23 @@ Run the SQL scripts in order inside Oracle SQL*Plus or Oracle SQL Developer:
 5. `sql/05_views.sql` — Creates reporting views (`VW_STUDENT_PERFORMANCE_SUMMARY`, `VW_SUBJECT_WISE_PERFORMANCE`, etc.) for Power BI.
 
 ### 3. Live Interactive Web Dashboard (VS Code "Go Live" — Zero Setup)
-Since Oracle Database and Power BI Desktop may not be installed on your PC, a full interactive web dashboard is included at the project root:
-- [index.html](file:///c:/Users/vijay/OneDrive/New%20folder/Student_Performance_Dashborad/index.html)
-- [dashboard/styles.css](file:///c:/Users/vijay/OneDrive/New%20folder/Student_Performance_Dashborad/dashboard/styles.css)
-- [dashboard/app.js](file:///c:/Users/vijay/OneDrive/New%20folder/Student_Performance_Dashborad/dashboard/app.js)
+Since Oracle Database and Power BI Desktop may not be installed on every machine, a full interactive web dashboard is included at the project root:
+- [index.html](./index.html)
+- [dashboard/styles.css](./dashboard/styles.css)
+- [dashboard/app.js](./dashboard/app.js)
 
 **How to view it:**
 1. Open this folder in VS Code and click **"Go Live"** (Live Server extension) on `index.html` — or run `python -m http.server 8000` and open `http://127.0.0.1:8000`.
 2. It reads `data/cleaned_student_performance.csv` and `data/cleaned_marks.csv` directly and provides all 6 KPIs, interactive Class/Subject/Student ID/Student Name/Grade/Attendance/Search filters, all 8 charts (including scatter plot and attendance bars), sortable student table, and click-to-open **Student Report Card** drill-down dialogs.
 
 ### 4. Power BI Desktop (Optional)
-Follow `powerbi/dashboard_design_guide.md` and `powerbi/dax_measures.md` if you later open Power BI Desktop on another machine.
+Follow [powerbi/dashboard_design_guide.md](./powerbi/dashboard_design_guide.md) and [powerbi/dax_measures.md](./powerbi/dax_measures.md) if you later open Power BI Desktop on another machine.
+
+---
+
+## Architecture & Project Reports
+
+- **ER Diagram:** [diagrams/er_diagram.md](./diagrams/er_diagram.md)
+- **Problem Statement:** [reports/problem_statement.md](./reports/problem_statement.md)
+- **Data Validation Report:** [reports/data_validation_report.md](./reports/data_validation_report.md)
+- **Business Insights Report:** [reports/business_insights_report.md](./reports/business_insights_report.md)
