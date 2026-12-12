@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Performance &amp; Attendance Dashboard</title>
+  <link rel="stylesheet" href="./dashboard/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Student Performance &amp; Attendance Dashboard</h1>
+        <p>Interactive Academic Analytics · Python Cleaned Data · SQL Validated (25 Students, 5 Subjects)</p>
+      </div>
+      <nav class="nav-tabs" aria-label="Dashboard Views">
+        <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">Executive Overview</button>
+        <button type="button" class="tab-btn" data-tab="attendance" aria-selected="false">Attendance &amp; Risk</button>
+        <button type="button" class="tab-btn" data-tab="validation" aria-selected="false">Student Table &amp; Summary</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="card" hidden style="border-color:#dc2626; color:#b91c1c; font-weight:600;"></div>
+
+    <!-- Slicers & Filters -->
+    <section class="slicer-bar" aria-label="Dashboard Slicers">
+      <div class="slicer-group">
+        <label for="filter-class">Class</label>
+        <select id="filter-class">
+          <option value="All">All Classes (CS-A &amp; CS-B)</option>
+          <option value="CS-A">CS-A</option>
+          <option value="CS-B">CS-B</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filter-subject">Subject</label>
+        <select id="filter-subject">
+          <option value="All">All 5 Subjects (Overall %)</option>
+          <option value="Data Visualization">Data Visualization</option>
+          <option value="Database Management">Database Management</option>
+          <option value="Python Programming">Python Programming</option>
+          <option value="Statistics">Statistics</option>
+          <option value="Mathematics">Mathematics</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filter-student-id">Student ID</label>
+        <select id="filter-student-id">
+          <option value="All">All Student IDs</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filter-student-name">Student Name</label>
+        <select id="filter-student-name">
+          <option value="All">All Students</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filter-grade">Grade</label>
+        <select id="filter-grade">
+          <option value="All">All Grades</option>
+          <option value="A+">A+ (90%+)</option>
+          <option value="A">A (80–89%)</option>
+          <option value="B+">B+ (70–79%)</option>
+          <option value="B">B (60–69%)</option>
+          <option value="C">C (50–59%)</option>
+          <option value="D">D (40–49%)</option>
+          <option value="F">F (Fail)</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filter-attendance">Attendance Filter</label>
+        <select id="filter-attendance">
+          <option value="All">All Students</option>
+          <option value="Good Attendance">Good Attendance (≥75%)</option>
+          <option value="Low Attendance">Low Attendance (&lt;75%)</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filter-search">Search Student</label>
+        <input id="filter-search" type="search" placeholder="Name or STU ID..." />
+      </div>
+      <div class="slicer-actions">
+        <button type="button" id="reset-filters" class="btn-secondary">Reset Filters</button>
+      </div>
+    </section>
+
+    <div class="active-filter-strip">
+      <span id="filter-summary">Loading student records...</span>
+      <span>Tip: Click any grade bar, subject bar, or student to drill down.</span>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="kpi-card">
+        <span class="kpi-label">Total Students</span>
+        <span class="kpi-value" id="kpi-total">-</span>
+        <span class="kpi-sub">Active cohort</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Average Marks</span>
+        <span class="kpi-value" id="kpi-avg-marks">-</span>
+        <span class="kpi-sub" id="kpi-avg-marks-sub">Overall percentage</span>
+      </article>
+      <article class="kpi-card good">
+        <span class="kpi-label">Average Attendance</span>
+        <span class="kpi-value" id="kpi-avg-att">-</span>
+        <span class="kpi-sub">Out of 90 working days</span>
+      </article>
+      <article class="kpi-card good">
+        <span class="kpi-label">Pass Percentage</span>
+        <span class="kpi-value" id="kpi-pass-pct">-</span>
+        <span class="kpi-sub" id="kpi-pass-sub">Passed / Total</span>
+      </article>
+      <article class="kpi-card danger">
+        <span class="kpi-label">Total Failed Students</span>
+        <span class="kpi-value" id="kpi-failed">-</span>
+        <span class="kpi-sub">Avg &lt; 40% or Subject &lt; 35</span>
+      </article>
+      <article class="kpi-card warn">
+        <span class="kpi-label">Low-Attendance (&lt;75%)</span>
+        <span class="kpi-value" id="kpi-low-att">-</span>
+        <span class="kpi-sub">Needs mentor follow-up</span>
+      </article>
+    </section>
+
+    <!-- Tab 1: Executive Overview -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-header">
+            <h2>Grade Distribution</h2>
+            <span class="card-hint">Click a bar to filter</span>
+          </div>
+          <div class="chart-box" id="chart-grades"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Pass vs Fail Students</h2>
+            <span class="card-hint">Academic outcome</span>
+          </div>
+          <div class="chart-box" id="chart-pass-fail"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Subject-wise Average Marks</h2>
+            <span class="card-hint">Click a subject to drill in</span>
+          </div>
+          <div class="chart-box" id="chart-subjects"></div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-block-start:1.15rem;">
+        <article class="card">
+          <div class="card-header">
+            <h2>Top 10 Students</h2>
+            <span class="card-hint">Click any student for report card</span>
+          </div>
+          <div class="chart-box" id="chart-top10"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Student-wise Marks</h2>
+            <span class="card-hint">Blue = Pass · Red = Fail · Dashed = Pass threshold</span>
+          </div>
+          <div class="chart-box" id="chart-student-marks"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 2: Attendance & Risk -->
+    <section id="tab-attendance" class="tab-panel" hidden>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h2>Attendance vs Academic Performance</h2>
+            <span class="card-hint">Click any dot for student drill-down</span>
+          </div>
+          <div class="chart-box" id="chart-scatter"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Student Attendance Percentage</h2>
+            <span class="card-hint">Vertical line = 75% threshold</span>
+          </div>
+          <div class="att-list" id="attendance-bars"></div>
+        </article>
+      </div>
+
+      <article class="card" style="margin-block-start:1.15rem;">
+        <div class="card-header">
+          <h2>Low-Attendance Student List (&lt; 75%)</h2>
+          <span class="card-hint">Click any row to inspect subject marks</span>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Low Attendance Student List">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th class="num">Present / Total Days</th>
+                <th class="num">Attendance %</th>
+                <th class="num">Academic %</th>
+                <th>Status &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody id="low-att-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 3: Student Table & Validation -->
+    <section id="tab-validation" class="tab-panel" hidden>
+      <div class="class-compare-grid" id="class-compare-cards"></div>
+
+      <article class="card" style="margin-block-start:1.15rem;">
+        <div class="card-header">
+          <h2>Complete Student Performance &amp; Rank Table</h2>
+          <span class="card-hint">Click headers to sort · Click any row for student drill-down</span>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Complete Student Performance Table">
+          <table>
+            <thead>
+              <tr>
+                <th class="num sortable" data-sort="overall_rank">Overall Rank ↕</th>
+                <th class="num sortable" data-sort="class_rank">Class Rank ↕</th>
+                <th class="sortable" data-sort="student_id">ID ↕</th>
+                <th class="sortable" data-sort="student_name">Student Name ↕</th>
+                <th class="sortable" data-sort="class_name">Class ↕</th>
+                <th class="num sortable" data-sort="total_marks">Total Marks ↕</th>
+                <th class="num sortable" data-sort="percentage">Percentage ↕</th>
+                <th class="sortable" data-sort="grade">Grade ↕</th>
+                <th class="sortable" data-sort="result_status">Result ↕</th>
+                <th class="num sortable" data-sort="attendance_percentage">Attendance % ↕</th>
+                <th class="sortable" data-sort="attendance_status">Attendance Status ↕</th>
+              </tr>
+            </thead>
+            <tbody id="full-table-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+    </section>
+
+    <footer class="footer-note">
+      Student Performance &amp; Attendance Dashboard · Live Data Source: <code>data/cleaned_student_performance.csv</code> &amp; <code>data/cleaned_marks.csv</code>
+    </footer>
+  </main>
+
+  <!-- Native Modal Dialog: Student Drill-Down Report Card -->
+  <dialog id="student-dialog" closedby="any" aria-labelledby="dialog-student-title">
+    <div class="dialog-head">
+      <h1 id="dialog-student-title">Student Report Card</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-stats" id="dialog-stats"></div>
+      <div id="dialog-note"></div>
+      <div>
+        <h2 style="margin:0 0 0.5rem; font-size:0.95rem; color:var(--navy);">Subject-wise Marks Breakdown</h2>
+        <div class="subject-bars" id="dialog-subject-bars"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+  <script src="./dashboard/app.js"></script>
+</body>
+</html>

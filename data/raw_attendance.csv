@@ -1,0 +1,27 @@
+student_id,student_name,class_name,total_working_days,present_days,absent_days
+STU101,Aarav Sharma,CS-A,90,88,2
+STU101,Aarav Sharma,CS-A,90,88,2
+STU102,Priya Patel,CS-A,90,84,6
+STU103,Rohan Verma,CS-A,90,81,9
+STU104,Sneha Iyer,CS-A,90,79,11
+STU105,Kabir Nair,CS-A,90,78,
+STU106,Ananya Gupta,CS-A,90,75,15
+STU107,Vikram Singh,CS-A,90,72,18
+STU108,Meera Joshi,CS-A,90,60,30
+STU109,Arjun Reddy,CS-A,90,70,20
+STU110,Divya Menon,CS-A,90,95,0
+STU111,Karan Malhotra,CS-A,90,54,36
+STU112,Pooja Kulkarni,CS-A,90,68,22
+STU113,Siddharth Rao,CS-A,90,82,8
+STU114,Neha Deshmukh,CS-B,90,,27
+STU115,Aditya Kumar,CS-B,90,83,7
+STU116,Ishita Roy,CS-B,90,80,10
+STU117,Rahul Chatterjee,CS-B,90,87,3
+STU118,Tanvi Bansal,CS-B,90,85,5
+STU119,Manish Tiwari,CS-B,90,45,45
+STU120,Kavya Krishnan,CS-B,90,76,14
+STU121,Harsh Vardhan,CS-B,90,71,19
+STU122,Riya Sen,CS-B,90,,
+STU123,Nikhil Kapoor,CS-B,90,77,13
+STU124,Shreya Das,CS-B,90,58,32
+STU125,Pranav Kulkarni,CS-B,90,86,4

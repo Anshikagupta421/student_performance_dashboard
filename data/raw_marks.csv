@@ -1,0 +1,127 @@
+student_id,student_name,class_name,subject,marks
+STU101,Aarav Sharma,CS-A,Mathematics,95
+STU101,Aarav Sharma,CS-A,Database Management,92
+STU101,Aarav Sharma,CS-A,Python Programming,96
+STU101,Aarav Sharma,CS-A,Data Visualization,91
+STU101,Aarav Sharma,CS-A,Statistics,94
+STU101,Aarav Sharma,CS-A,Mathematics,95
+STU102,Priya Patel,CS-A,Mathematics,88
+STU102,Priya Patel,CS-A,Database Management,86
+STU102,Priya Patel,CS-A,Python Programming,90
+STU102,Priya Patel,CS-A,Data Visualization,85
+STU102,Priya Patel,CS-A,Statistics,86
+STU103,Rohan Verma,CS-A,Mathematics,85
+STU103,Rohan Verma,CS-A,Database Management,89
+STU103,Rohan Verma,CS-A,Python Programming,84
+STU103,Rohan Verma,CS-A,Data Visualization,88
+STU103,Rohan Verma,CS-A,Statistics,89
+STU104,Sneha Iyer,CS-A,Mathematics,82
+STU104,Sneha Iyer,CS-A,Database Management,80
+STU104,Sneha Iyer,CS-A,Python Programming,84
+STU104,Sneha Iyer,CS-A,Data Visualization,106
+STU104,Sneha Iyer,CS-A,Statistics,79
+STU105,Kabir Nair,CS-A,Mathematics,76
+STU105,Kabir Nair,CS-A,Database Management,74
+STU105,Kabir Nair,CS-A,Python Programming,78
+STU105,Kabir Nair,CS-A,Data Visualization,75
+STU105,Kabir Nair,CS-A,Statistics,72
+STU106,Ananya Gupta,CS-A,Mathematics,70
+STU106,Ananya Gupta,CS-A,Database Management,68
+STU106,Ananya Gupta,CS-A,Python Programming,72
+STU106,Ananya Gupta,CS-A,Data Visualization,74
+STU106,Ananya Gupta,CS-A,Statistics,66
+STU107,Vikram Singh,CS-A,Mathematics,62
+STU107,Vikram Singh,CS-A,Database Management,65
+STU107,Vikram Singh,CS-A,Python Programming,60
+STU107,Vikram Singh,CS-A,Data Visualization,64
+STU107,Vikram Singh,CS-A,Statistics,59
+STU108,Meera Joshi,CS-A,Mathematics,68
+STU108,Meera Joshi,CS-A,Database Management,72
+STU108,Meera Joshi,CS-A,Python Programming,70
+STU108,Meera Joshi,CS-A,Data Visualization,66
+STU108,Meera Joshi,CS-A,Statistics,
+STU109,Arjun Reddy,CS-A,Mathematics,54
+STU109,Arjun Reddy,CS-A,Database Management,58
+STU109,Arjun Reddy,CS-A,Python Programming,52
+STU109,Arjun Reddy,CS-A,Data Visualization,56
+STU109,Arjun Reddy,CS-A,Statistics,55
+STU110,Divya Menon,CS-A,Mathematics,48
+STU110,Divya Menon,CS-A,Database Management,45
+STU110,Divya Menon,CS-A,Python Programming,50
+STU110,Divya Menon,CS-A,Data Visualization,47
+STU110,Divya Menon,CS-A,Statistics,45
+STU111,Karan Malhotra,CS-A,Mathematics,-5
+STU111,Karan Malhotra,CS-A,Database Management,38
+STU111,Karan Malhotra,CS-A,Python Programming,42
+STU111,Karan Malhotra,CS-A,Data Visualization,40
+STU111,Karan Malhotra,CS-A,Statistics,36
+STU112,Pooja Kulkarni,CS-A,Mathematics,32
+STU112,Pooja Kulkarni,CS-A,Database Management,44
+STU112,Pooja Kulkarni,CS-A,Python Programming,40
+STU112,Pooja Kulkarni,CS-A,Data Visualization,46
+STU112,Pooja Kulkarni,CS-A,Statistics,43
+STU113,Siddharth Rao,CS-A,Mathematics,80
+STU113,Siddharth Rao,CS-A,Database Management,78
+STU113,Siddharth Rao,CS-A,Python Programming,82
+STU113,Siddharth Rao,CS-A,Data Visualization,79
+STU113,Siddharth Rao,CS-A,Statistics,81
+STU114,Neha Deshmukh,CS-B,Mathematics,52
+STU114,Neha Deshmukh,CS-B,Database Management,50
+STU114,Neha Deshmukh,CS-B,Python Programming,48
+STU114,Neha Deshmukh,CS-B,Data Visualization,55
+STU114,Neha Deshmukh,CS-B,Statistics,50
+STU115,Aditya Kumar,CS-B,Mathematics,78
+STU115,Aditya Kumar,CS-B,Database Management,80
+STU115,Aditya Kumar,CS-B,Python Programming,76
+STU115,Aditya Kumar,CS-B,Data Visualization,79
+STU115,Aditya Kumar,CS-B,Statistics,77
+STU116,Ishita Roy,CS-B,Mathematics,75
+STU116,Ishita Roy,CS-B,Database Management,82
+STU116,Ishita Roy,CS-B,Python Programming,78
+STU116,Ishita Roy,CS-B,Data Visualization,76
+STU116,Ishita Roy,CS-B,Statistics,79
+STU117,Rahul Chatterjee,CS-B,Mathematics,91
+STU117,Rahul Chatterjee,CS-B,Database Management,93
+STU117,Rahul Chatterjee,CS-B,Python Programming,90
+STU117,Rahul Chatterjee,CS-B,Data Visualization,92
+STU117,Rahul Chatterjee,CS-B,Statistics,94
+STU118,Tanvi Bansal,CS-B,Mathematics,84
+STU118,Tanvi Bansal,CS-B,Database Management,86
+STU118,Tanvi Bansal,CS-B,Python Programming,85
+STU118,Tanvi Bansal,CS-B,Data Visualization,83
+STU118,Tanvi Bansal,CS-B,Statistics,82
+STU119,Manish Tiwari,CS-B,Mathematics,
+STU119,Manish Tiwari,CS-B,Database Management,55
+STU119,Manish Tiwari,CS-B,Python Programming,
+STU119,Manish Tiwari,CS-B,Data Visualization,52
+STU119,Manish Tiwari,CS-B,Statistics,48
+STU120,Kavya Krishnan,CS-B,Mathematics,65
+STU120,Kavya Krishnan,CS-B,Database Management,62
+STU120,Kavya Krishnan,CS-B,Python Programming,68
+STU120,Kavya Krishnan,CS-B,Data Visualization,64
+STU120,Kavya Krishnan,CS-B,Statistics,66
+STU121,Harsh Vardhan,CS-B,Mathematics,42
+STU121,Harsh Vardhan,CS-B,Database Management,44
+STU121,Harsh Vardhan,CS-B,Python Programming,41
+STU121,Harsh Vardhan,CS-B,Data Visualization,45
+STU121,Harsh Vardhan,CS-B,Statistics,43
+STU122,Riya Sen,CS-B,Mathematics,58
+STU122,Riya Sen,CS-B,Database Management,60
+STU122,Riya Sen,CS-B,Python Programming,56
+STU122,Riya Sen,CS-B,Data Visualization,62
+STU122,Riya Sen,CS-B,Statistics,59
+STU123,Nikhil Kapoor,CS-B,Mathematics,74
+STU123,Nikhil Kapoor,CS-B,Database Management,71
+STU123,Nikhil Kapoor,CS-B,Python Programming,73
+STU123,Nikhil Kapoor,CS-B,Data Visualization,70
+STU123,Nikhil Kapoor,CS-B,Statistics,72
+STU124,Shreya Das,CS-B,Mathematics,36
+STU124,Shreya Das,CS-B,Database Management,35
+STU124,Shreya Das,CS-B,Python Programming,34
+STU124,Shreya Das,CS-B,Data Visualization,38
+STU124,Shreya Das,CS-B,Statistics,37
+STU125,Pranav Kulkarni,CS-B,Mathematics,89
+STU125,Pranav Kulkarni,CS-B,Database Management,91
+STU125,Pranav Kulkarni,CS-B,Python Programming,88
+STU125,Pranav Kulkarni,CS-B,Data Visualization,90
+STU125,Pranav Kulkarni,CS-B,Statistics,87

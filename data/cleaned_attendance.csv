@@ -1,0 +1,26 @@
+student_id,student_name,class_name,total_working_days,present_days,absent_days,attendance_note,attendance_percentage
+STU101,Aarav Sharma,CS-A,90,88,2,Complete,97.78
+STU102,Priya Patel,CS-A,90,84,6,Complete,93.33
+STU103,Rohan Verma,CS-A,90,81,9,Complete,90.0
+STU104,Sneha Iyer,CS-A,90,79,11,Complete,87.78
+STU105,Kabir Nair,CS-A,90,78,12,Complete,86.67
+STU106,Ananya Gupta,CS-A,90,75,15,Complete,83.33
+STU107,Vikram Singh,CS-A,90,72,18,Complete,80.0
+STU108,Meera Joshi,CS-A,90,60,30,Complete,66.67
+STU109,Arjun Reddy,CS-A,90,70,20,Complete,77.78
+STU110,Divya Menon,CS-A,90,90,0,Complete,100.0
+STU111,Karan Malhotra,CS-A,90,54,36,Complete,60.0
+STU112,Pooja Kulkarni,CS-A,90,68,22,Complete,75.56
+STU113,Siddharth Rao,CS-A,90,82,8,Complete,91.11
+STU114,Neha Deshmukh,CS-B,90,63,27,Complete,70.0
+STU115,Aditya Kumar,CS-B,90,83,7,Complete,92.22
+STU116,Ishita Roy,CS-B,90,80,10,Complete,88.89
+STU117,Rahul Chatterjee,CS-B,90,87,3,Complete,96.67
+STU118,Tanvi Bansal,CS-B,90,85,5,Complete,94.44
+STU119,Manish Tiwari,CS-B,90,45,45,Complete,50.0
+STU120,Kavya Krishnan,CS-B,90,76,14,Complete,84.44
+STU121,Harsh Vardhan,CS-B,90,71,19,Complete,78.89
+STU122,Riya Sen,CS-B,90,0,90,Missing Attendance Record,0.0
+STU123,Nikhil Kapoor,CS-B,90,77,13,Complete,85.56
+STU124,Shreya Das,CS-B,90,58,32,Complete,64.44
+STU125,Pranav Kulkarni,CS-B,90,86,4,Complete,95.56
