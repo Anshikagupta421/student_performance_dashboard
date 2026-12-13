@@ -2,7 +2,7 @@
 
 A practical, end-to-end **Data Analytics Portfolio Project** built with **Python (Pandas)**, **Oracle SQL & PL/SQL**, **Power BI (DAX)**, and a zero-setup **Live Interactive Web Dashboard**. It cleans and merges raw student marks and attendance datasets, standardizes grading and ranking rules, automates grade calculation in Oracle PL/SQL, validates Python vs SQL consistency across all 25 students, and provides an interactive dashboard ready for browser deployment.
 
-> **Live Demo:** `[Add your GitHub Pages / Netlify URL here after deploying]`
+> **Live Demo:** `[https://github.com/Anshikagupta421/student_performance_dashboard.git / https://student-performance-dashboard-ashen-one.vercel.app]`
 
 ---
 
